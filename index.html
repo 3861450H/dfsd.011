@@ -6,6 +6,12 @@
     <title>Jobs Board</title>
 </head>
 <body>
+    <nav style="background:#0078d7; padding:12px 0; margin-bottom:24px;">
+        <ul style="list-style:none; display:flex; justify-content:center; margin:0; padding:0;">
+            <li style="margin:0 20px;"><a href="index.html" style="color:#fff; text-decoration:none; font-weight:bold;">Job Board</a></li>
+            <li style="margin:0 20px;"><a href="applications.html" style="color:#fff; text-decoration:none; font-weight:bold;">Applications</a></li>
+        </ul>
+    </nav>
     <h1>Jobs Board</h1>
     <p>This is a job board for IT industry</p>
     <style>
@@ -81,6 +87,20 @@
             <p><strong>Company:</strong> <span id="modalCompany"></span></p>
             <p><strong>Location:</strong> <span id="modalLocation"></span></p>
             <p><strong>Type:</strong> <span id="modalType"></span></p>
+            <hr>
+            <h3>Apply for this job</h3>
+            <form id="applyForm">
+                <label for="applicantName">Name:</label><br>
+                <input type="text" id="applicantName" name="applicantName" required><br><br>
+                <label for="applicantEmail">Email:</label><br>
+                <input type="email" id="applicantEmail" name="applicantEmail" required><br><br>
+                <label for="applicantResume">Resume (URL):</label><br>
+                <input type="url" id="applicantResume" name="applicantResume" required><br><br>
+                <label for="applicantMessage">Message:</label><br>
+                <textarea id="applicantMessage" name="applicantMessage" rows="3"></textarea><br><br>
+                <button type="submit">Submit Application</button>
+            </form>
+            <div id="formSuccess" style="color:green; display:none; margin-top:10px;">Application submitted!</div>
         </div>
     </div>
 
@@ -94,6 +114,8 @@
                 document.getElementById('modalLocation').textContent = job.location;
                 document.getElementById('modalType').textContent = job.type;
                 document.getElementById('jobModal').style.display = 'block';
+                document.getElementById('formSuccess').style.display = 'none';
+                document.getElementById('applyForm').reset();
             });
         });
         document.getElementById('closeModal').onclick = function() {
@@ -104,6 +126,37 @@
             if (event.target == modal) {
                 modal.style.display = 'none';
             }
+        };
+        document.getElementById('applyForm').onsubmit = function(e) {
+            e.preventDefault();
+            // Collect form data
+            let name = document.getElementById('applicantName').value;
+            let email = document.getElementById('applicantEmail').value;
+            let resume = document.getElementById('applicantResume').value;
+            let message = document.getElementById('applicantMessage').value;
+            // Get job details
+            let job = {
+                position: document.getElementById('modalPosition').textContent,
+                company: document.getElementById('modalCompany').textContent,
+                location: document.getElementById('modalLocation').textContent,
+                type: document.getElementById('modalType').textContent
+            };
+            // Prepare application object
+            let application = {
+                job: job,
+                applicant: {
+                    name: name,
+                    email: email,
+                    resume: resume,
+                    message: message
+                },
+                date: new Date().toISOString()
+            };
+            // Save to localStorage
+            let applications = JSON.parse(localStorage.getItem('jobApplications') || '[]');
+            applications.push(application);
+            localStorage.setItem('jobApplications', JSON.stringify(applications));
+            document.getElementById('formSuccess').style.display = 'block';
         };
     </script>
 </body>

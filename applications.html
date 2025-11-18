@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Manager - Job Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        th, td {
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #0078d7;
+            color: #fff;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        .no-apps {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <nav style="background:#0078d7; padding:12px 0; margin-bottom:24px;">
+        <ul style="list-style:none; display:flex; justify-content:center; margin:0; padding:0;">
+            <li style="margin:0 20px;"><a href="index.html" style="color:#fff; text-decoration:none; font-weight:bold;">Job Board</a></li>
+            <li style="margin:0 20px;"><a href="applications.html" style="color:#fff; text-decoration:none; font-weight:bold;">Applications</a></li>
+        </ul>
+    </nav>
+    <h1>Job Applications</h1>
+    <div id="applicationsContainer"></div>
+    <script>
+        function renderApplications() {
+            let applications = JSON.parse(localStorage.getItem('jobApplications') || '[]');
+            if (applications.length === 0) {
+                document.getElementById('applicationsContainer').innerHTML = '<div class="no-apps">No job applications found.</div>';
+                return;
+            }
+            let html = '<table><thead><tr>' +
+                '<th>Date</th>' +
+                '<th>Position</th>' +
+                '<th>Company</th>' +
+                '<th>Location</th>' +
+                '<th>Type</th>' +
+                '<th>Name</th>' +
+                '<th>Email</th>' +
+                '<th>Resume</th>' +
+                '<th>Message</th>' +
+                '</tr></thead><tbody>';
+            applications.forEach(app => {
+                html += '<tr>' +
+                    `<td>${new Date(app.date).toLocaleString()}</td>` +
+                    `<td>${app.job.position}</td>` +
+                    `<td>${app.job.company}</td>` +
+                    `<td>${app.job.location}</td>` +
+                    `<td>${app.job.type}</td>` +
+                    `<td>${app.applicant.name}</td>` +
+                    `<td>${app.applicant.email}</td>` +
+                    `<td><a href="${app.applicant.resume}" target="_blank">Resume</a></td>` +
+                    `<td>${app.applicant.message || ''}</td>` +
+                    '</tr>';
+            });
+            html += '</tbody></table>';
+            document.getElementById('applicationsContainer').innerHTML = html;
+        }
+        renderApplications();
+    </script>
+</body>
+</html>
